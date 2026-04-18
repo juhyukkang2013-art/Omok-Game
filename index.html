@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오목 - 5목 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-wrapper">
+            <div class="header">
+                <h1>🎯 오목</h1>
+                <p>5개를 먼저 연결하세요!</p>
+            </div>
+
+            <div class="game-info">
+                <div class="info-box">
+                    <div class="player player-human">
+                        <span class="player-name">당신 (검정)</span>
+                        <span class="player-emoji">●</span>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="player player-ai">
+                        <span class="player-name">AI (흰색)</span>
+                        <span class="player-emoji">○</span>
+                    </div>
+                </div>
+
+                <div class="difficulty-selector">
+                    <label for="difficulty">난이도 선택:</label>
+                    <select id="difficulty">
+                        <option value="1">⭐ 쉬움</option>
+                        <option value="2">⭐⭐ 약간 쉬움</option>
+                        <option value="3" selected>⭐⭐⭐ 중간</option>
+                        <option value="4">⭐⭐⭐⭐ 조금 어려움</option>
+                        <option value="5">⭐⭐⭐⭐⭐ 어려움</option>
+                    </select>
+                </div>
+            </div>
+
+            <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+            <div class="game-status">
+                <div id="statusMessage" class="status-message">새 게임을 시작하세요!</div>
+                <div class="turn-indicator">
+                    <span id="turnIndicator" class="turn-black">당신의 차례</span>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="newGameBtn" class="btn btn-primary">새 게임</button>
+                <button id="undoBtn" class="btn btn-secondary" disabled>실행 취소</button>
+                <button id="resetBtn" class="btn btn-secondary">초기화</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <span>당신의 승리: <strong id="playerWins">0</strong></span>
+                </div>
+                <div class="stat">
+                    <span>AI 승리: <strong id="aiWins">0</strong></span>
+                </div>
+                <div class="stat">
+                    <span>무승부: <strong id="draws">0</strong></span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <p><strong>조작법:</strong></p>
+                <p>• 보드에서 원하는 위치를 클릭해서 돌을 놓습니다</p>
+                <p>• 5개의 돌을 일직선으로 연결하면 승리합니다 (수평/수직/대각선)</p>
+                <p>• 실행 취소로 마지막 수를 되돌릴 수 있습니다</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="board.js"></script>
+    <script src="ai.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

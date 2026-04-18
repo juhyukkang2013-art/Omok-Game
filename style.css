@@ -1,0 +1,282 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+}
+
+.game-wrapper {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    padding: 30px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 48px;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.header p {
+    color: #666;
+    font-size: 14px;
+}
+
+.game-info {
+    margin-bottom: 20px;
+}
+
+.info-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.player-name {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.player-emoji {
+    font-size: 32px;
+}
+
+.vs {
+    font-size: 18px;
+    color: #999;
+    font-weight: bold;
+    margin: 0 15px;
+}
+
+.difficulty-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.difficulty-selector label {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.difficulty-selector select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    background: white;
+    transition: border-color 0.3s;
+}
+
+.difficulty-selector select:hover {
+    border-color: #667eea;
+}
+
+.difficulty-selector select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: linear-gradient(135deg, #f5deb3 0%, #deb887 100%);
+    border: 2px solid #999;
+    border-radius: 8px;
+    cursor: crosshair;
+    margin-bottom: 20px;
+}
+
+.game-status {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.status-message {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    height: 24px;
+}
+
+.turn-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.turn-black {
+    color: #000;
+    font-weight: bold;
+}
+
+.turn-white {
+    color: #666;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #d0d0d0;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    text-align: center;
+    font-size: 14px;
+    color: #333;
+}
+
+.stat strong {
+    font-size: 18px;
+    color: #667eea;
+    display: block;
+}
+
+.controls {
+    padding: 15px;
+    background: #f0f4ff;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.8;
+    border-left: 4px solid #667eea;
+}
+
+.controls p:first-child {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.controls p {
+    margin: 4px 0;
+}
+
+@media (max-width: 600px) {
+    .game-wrapper {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 36px;
+    }
+
+    .info-box {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .player {
+        flex: 0 1 45%;
+    }
+
+    .vs {
+        flex: 0 0 100%;
+        order: 2;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        flex: 1;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
