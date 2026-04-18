@@ -38,8 +38,11 @@ class Game {
         if (this.gameOver || this.currentPlayer !== 1 || this.thinking) return;
 
         const rect = this.canvas.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        const scaleX = this.canvas.width / rect.width;
+        const scaleY = this.canvas.height / rect.height;
+
+        const x = (e.clientX - rect.left) * scaleX;
+        const y = (e.clientY - rect.top) * scaleY;
 
         const col = Math.round(x / this.cellSize);
         const row = Math.round(y / this.cellSize);
