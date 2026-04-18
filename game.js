@@ -193,7 +193,7 @@ class Game {
                 if (this.board.grid[i][j] !== 0) {
                     const x = j * cellSize;
                     const y = i * cellSize;
-                    const radius = cellSize * 0.4;
+                    const radius = cellSize * 0.3;
 
                     ctx.fillStyle = this.board.grid[i][j] === 1 ? '#000' : '#fff';
                     ctx.beginPath();
