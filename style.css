@@ -244,39 +244,124 @@ body {
     margin: 4px 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
     .game-wrapper {
-        padding: 20px;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .header {
+        margin-bottom: 15px;
     }
 
     .header h1 {
-        font-size: 36px;
+        font-size: 32px;
+        margin-bottom: 4px;
+    }
+
+    .header p {
+        font-size: 12px;
+    }
+
+    .game-info {
+        margin-bottom: 12px;
     }
 
     .info-box {
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 8px;
+        padding: 10px;
+        margin-bottom: 10px;
     }
 
     .player {
         flex: 0 1 45%;
     }
 
+    .player-emoji {
+        font-size: 24px;
+    }
+
     .vs {
         flex: 0 0 100%;
         order: 2;
+        font-size: 14px;
+    }
+
+    .difficulty-selector {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .difficulty-selector label {
+        font-size: 12px;
+    }
+
+    .difficulty-selector select {
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+
+    #gameCanvas {
+        max-height: 85vw;
+        margin-bottom: 15px;
+        border-radius: 6px;
+    }
+
+    .game-status {
+        margin-bottom: 12px;
+    }
+
+    .status-message {
+        font-size: 14px;
+        margin-bottom: 6px;
     }
 
     .buttons {
-        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 12px;
     }
 
     .btn {
-        flex: 1;
+        min-width: 90px;
+        padding: 10px 12px;
+        font-size: 12px;
+        flex-direction: column;
     }
 
     .stats {
-        flex-direction: column;
-        gap: 10px;
+        gap: 8px;
+        padding: 10px;
+        margin-bottom: 12px;
+    }
+
+    .stat {
+        font-size: 12px;
+    }
+
+    .stat strong {
+        font-size: 16px;
+    }
+
+    .controls {
+        padding: 12px;
+        font-size: 11px;
+        border-left: 3px solid #667eea;
+    }
+
+    .controls p:first-child {
+        margin-bottom: 6px;
+    }
+
+    .controls p {
+        margin: 3px 0;
     }
 }
